@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Acesso bloqueado</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #2b0f14;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #222;
+        }
+
+        .cartao {
+            max-width: 520px;
+            margin: 20px;
+            padding: 36px 40px;
+            background: #fff;
+            border-top: 10px solid #c62828;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .icone {
+            width: 84px;
+            height: 84px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            background: #c62828;
+            color: #fff;
+            font-size: 52px;
+            font-weight: bold;
+            line-height: 84px;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            color: #c62828;
+            font-size: 28px;
+        }
+
+        .site {
+            display: inline-block;
+            margin: 8px 0 16px;
+            padding: 6px 14px;
+            background: #fdecea;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 18px;
+            color: #8e1b1b;
+        }
+
+        .url {
+            font-size: 13px;
+            color: #777;
+            word-break: break-all;
+        }
+
+        .rodape {
+            margin-top: 24px;
+            padding-top: 12px;
+            border-top: 1px solid #eee;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="cartao">
+        <div class="icone">!</div>
+        <h1>Acesso bloqueado</h1>
+        <p>O site abaixo está na lista de sites bloqueados deste proxy.</p>
+        <div class="site">{{ host }}</div>
+        <p class="url">Endereço solicitado: {{ url }}</p>
+        <p>Se você acha que isso é um engano, fale com o administrador da rede.</p>
+        <div class="rodape">Proxy com Controle de Conteúdo — Sistemas para Internet 2</div>
+    </div>
+</body>
+</html>

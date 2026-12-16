@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Erro {{ status }}</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f4f1ec;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #222;
+        }
+
+        .cartao {
+            max-width: 520px;
+            margin: 20px;
+            padding: 36px 40px;
+            background: #fff;
+            border-top: 10px solid #e65100;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .codigo {
+            margin: 0;
+            font-size: 64px;
+            font-weight: bold;
+            color: #e65100;
+        }
+
+        h1 {
+            margin: 4px 0 16px;
+            font-size: 24px;
+        }
+
+        .url {
+            font-size: 13px;
+            color: #777;
+            word-break: break-all;
+        }
+
+        .dica {
+            margin-top: 20px;
+            padding: 12px;
+            background: #fff3e0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        code {
+            font-family: monospace;
+            color: #8a3a00;
+        }
+
+        .rodape {
+            margin-top: 24px;
+            padding-top: 12px;
+            border-top: 1px solid #eee;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="cartao">
+        <p class="codigo">{{ status }}</p>
+        <h1>Não foi possível completar o acesso</h1>
+        <p>{{ mensagem }}</p>
+        {% if url %}
+        <p class="url">Endereço solicitado: {{ url }}</p>
+        {% endif %}
+        <div class="dica">
+            Use o formato <code>http://localhost:5000/http://www.exemplo.com</code>
+        </div>
+        <div class="rodape">Proxy com Controle de Conteúdo — Sistemas para Internet 2</div>
+    </div>
+</body>
+</html>

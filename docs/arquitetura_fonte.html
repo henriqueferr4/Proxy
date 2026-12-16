@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; }
+  svg { display: block; font-family: "DejaVu Sans", Arial, sans-serif; }
+  .titulo { font-size: 26px; font-weight: bold; fill: #1f2937; }
+  .rotulo-grupo { font-size: 15px; font-weight: bold; fill: #374151; }
+  .passo { fill: #eaf2fb; stroke: #2f6db5; stroke-width: 2; }
+  .decisao { fill: #fff6e0; stroke: #c98a00; stroke-width: 2; }
+  .filtro { fill: #e8f6ec; stroke: #2e8b57; stroke-width: 2; }
+  .bloqueio { fill: #fdecea; stroke: #c62828; stroke-width: 2.5; }
+  .erro { fill: #fff3e0; stroke: #e65100; stroke-width: 2.5; }
+  .arquivo { fill: #f3f4f6; stroke: #6b7280; stroke-width: 1.5; }
+  .externo { fill: #ffffff; stroke: #374151; stroke-width: 2; }
+  .cliente { fill: #ede9fe; stroke: #6d28d9; stroke-width: 2; }
+  .grupo { fill: #fbfcfe; stroke: #94a3b8; stroke-width: 1.5; }
+  .t1 { font-size: 17px; font-weight: bold; fill: #111827; }
+  .t2 { font-size: 13px; fill: #374151; font-family: "DejaVu Sans Mono", monospace; }
+  .t3 { font-size: 13px; fill: #4b5563; }
+  .volta { font-size: 12px; font-style: italic; fill: #6b7280; }
+  .seta { stroke: #374151; stroke-width: 2; fill: none; marker-end: url(#ponta); }
+  .seta-vermelha { stroke: #c62828; stroke-width: 2; fill: none; marker-end: url(#ponta-vermelha); }
+  .seta-laranja { stroke: #e65100; stroke-width: 2; fill: none; marker-end: url(#ponta-laranja); }
+  .seta-cinza { stroke: #6b7280; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; marker-end: url(#ponta-cinza); }
+  .rotulo-seta { font-size: 13px; font-weight: bold; fill: #374151; }
+  .rotulo-vermelho { font-size: 13px; font-weight: bold; fill: #c62828; }
+  .rotulo-laranja { font-size: 13px; font-weight: bold; fill: #e65100; }
+</style>
+</head>
+<body>
+<svg width="1200" height="1370" viewBox="0 0 1200 1370" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="ponta-vermelha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c62828"/>
+    </marker>
+    <marker id="ponta-laranja" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e65100"/>
+    </marker>
+    <marker id="ponta-cinza" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+
+  <text x="600" y="52" text-anchor="middle" class="titulo">Arquitetura do Web Proxy com Controle de Conteúdo</text>
+
+  <!-- Contêiner do proxy Flask -->
+  <rect x="300" y="95" width="560" height="1125" rx="14" class="grupo"/>
+  <text x="320" y="125" class="rotulo-grupo">Proxy — Flask (app.py) · localhost:5000</text>
+
+  <!-- Navegador (requisição) -->
+  <rect x="30" y="150" width="220" height="70" rx="10" class="cliente"/>
+  <text x="140" y="180" text-anchor="middle" class="t1">Navegador</text>
+  <text x="140" y="202" text-anchor="middle" class="t3">(cliente HTTP)</text>
+  <line x1="250" y1="185" x2="348" y2="185" class="seta"/>
+  <text x="299" y="176" text-anchor="middle" class="rotulo-seta">GET</text>
+
+  <!-- 1 -->
+  <rect x="350" y="150" width="460" height="70" rx="10" class="passo"/>
+  <text x="580" y="180" text-anchor="middle" class="t1">1. Montar a URL de destino</text>
+  <text x="580" y="203" text-anchor="middle" class="t2">montar_url_destino() · caminho + query string</text>
+  <line x1="580" y1="220" x2="580" y2="288" class="seta"/>
+
+  <!-- 2: URL válida? -->
+  <rect x="350" y="290" width="460" height="70" rx="10" class="decisao"/>
+  <text x="580" y="320" text-anchor="middle" class="t1">2. A URL é válida?</text>
+  <text x="580" y="343" text-anchor="middle" class="t2">origem.url_valida() · http(s) + host</text>
+  <line x1="580" y1="360" x2="580" y2="428" class="seta"/>
+  <text x="592" y="399" class="rotulo-seta">sim</text>
+
+  <line x1="350" y1="325" x2="252" y2="325" class="seta-laranja"/>
+  <text x="299" y="316" text-anchor="middle" class="rotulo-laranja">não</text>
+  <rect x="30" y="270" width="220" height="110" rx="10" class="erro"/>
+  <text x="140" y="297" text-anchor="middle" class="t1">Página de erro</text>
+  <text x="140" y="319" text-anchor="middle" class="t2">pagina_erro()</text>
+  <text x="140" y="341" text-anchor="middle" class="t3">erro.html · status 400</text>
+  <text x="140" y="363" text-anchor="middle" class="t3">log: "erro"</text>
+
+  <!-- 3: bloqueado? -->
+  <rect x="350" y="430" width="460" height="70" rx="10" class="decisao"/>
+  <text x="580" y="460" text-anchor="middle" class="t1">3. O site está bloqueado?</text>
+  <text x="580" y="483" text-anchor="middle" class="t2">bloqueio.extrair_host() · esta_bloqueado()</text>
+  <line x1="580" y1="500" x2="580" y2="568" class="seta"/>
+  <text x="592" y="539" class="rotulo-seta">não</text>
+
+  <line x1="350" y1="465" x2="252" y2="465" class="seta-vermelha"/>
+  <text x="299" y="456" text-anchor="middle" class="rotulo-vermelho">sim</text>
+  <rect x="30" y="410" width="220" height="110" rx="10" class="bloqueio"/>
+  <text x="140" y="437" text-anchor="middle" class="t1">Página de bloqueio</text>
+  <text x="140" y="459" text-anchor="middle" class="t2">pagina_bloqueio()</text>
+  <text x="140" y="481" text-anchor="middle" class="t3">bloqueado.html · status 403</text>
+  <text x="140" y="503" text-anchor="middle" class="t3">log: "bloqueado"</text>
+
+  <!-- blocked.json -->
+  <rect x="920" y="430" width="250" height="70" rx="8" class="arquivo"/>
+  <text x="1045" y="460" text-anchor="middle" class="t1">config/blocked.json</text>
+  <text x="1045" y="483" text-anchor="middle" class="t2">carregar_bloqueados()</text>
+  <line x1="920" y1="465" x2="812" y2="465" class="seta-cinza"/>
+  <text x="890" y="456" text-anchor="middle" class="t3">lê</text>
+
+  <!-- 4: buscar -->
+  <rect x="350" y="570" width="460" height="70" rx="10" class="passo"/>
+  <text x="580" y="600" text-anchor="middle" class="t1">4. Buscar o conteúdo na origem</text>
+  <text x="580" y="623" text-anchor="middle" class="t2">origem.buscar() · requests, timeout 10 s</text>
+  <line x1="580" y1="640" x2="580" y2="708" class="seta"/>
+  <text x="592" y="679" class="rotulo-seta">ok</text>
+
+  <line x1="350" y1="605" x2="252" y2="605" class="seta-laranja"/>
+  <text x="299" y="596" text-anchor="middle" class="rotulo-laranja">falha</text>
+  <rect x="30" y="550" width="220" height="110" rx="10" class="erro"/>
+  <text x="140" y="577" text-anchor="middle" class="t1">Página de erro</text>
+  <text x="140" y="599" text-anchor="middle" class="t2">pagina_erro()</text>
+  <text x="140" y="621" text-anchor="middle" class="t3">erro.html · status 502</text>
+  <text x="140" y="643" text-anchor="middle" class="t3">log: "erro"</text>
+
+  <text x="140" y="700" text-anchor="middle" class="volta">as páginas de erro e de</text>
+  <text x="140" y="717" text-anchor="middle" class="volta">bloqueio voltam direto</text>
+  <text x="140" y="734" text-anchor="middle" class="volta">ao navegador</text>
+
+  <!-- Servidor de origem -->
+  <rect x="920" y="555" width="250" height="100" rx="10" class="externo"/>
+  <text x="1045" y="590" text-anchor="middle" class="t1">Servidor de origem</text>
+  <text x="1045" y="613" text-anchor="middle" class="t3">(o site na Internet)</text>
+  <text x="1045" y="635" text-anchor="middle" class="t2">http://example.com</text>
+  <line x1="810" y1="592" x2="918" y2="592" class="seta"/>
+  <text x="890" y="584" text-anchor="middle" class="rotulo-seta">GET</text>
+  <line x1="920" y1="620" x2="812" y2="620" class="seta"/>
+  <text x="883" y="640" text-anchor="middle" class="t3">resposta</text>
+
+  <!-- 5: HTML? -->
+  <rect x="350" y="710" width="460" height="70" rx="10" class="decisao"/>
+  <text x="580" y="740" text-anchor="middle" class="t1">5. O conteúdo é HTML?</text>
+  <text x="580" y="763" text-anchor="middle" class="t2">filtro.eh_html() · Content-Type text/html</text>
+  <line x1="580" y1="780" x2="580" y2="848" class="seta"/>
+  <text x="592" y="819" class="rotulo-seta">sim</text>
+
+  <polyline points="350,745 336,745 336,1025 348,1025" class="seta"/>
+  <text x="327" y="885" class="rotulo-seta" transform="rotate(-90 327 885)" text-anchor="middle">não (imagem, CSS, PDF…)</text>
+
+  <!-- 6: filtrar -->
+  <rect x="350" y="850" width="460" height="70" rx="10" class="filtro"/>
+  <text x="580" y="880" text-anchor="middle" class="t1">6. Filtrar palavrões</text>
+  <text x="580" y="903" text-anchor="middle" class="t2">filtrar_conteudo_html() · re.subn</text>
+  <line x1="580" y1="920" x2="580" y2="988" class="seta"/>
+
+  <!-- words.json -->
+  <rect x="920" y="850" width="250" height="70" rx="8" class="arquivo"/>
+  <text x="1045" y="880" text-anchor="middle" class="t1">config/words.json</text>
+  <text x="1045" y="903" text-anchor="middle" class="t2">carregar_palavras()</text>
+  <line x1="920" y1="885" x2="812" y2="885" class="seta-cinza"/>
+  <text x="890" y="876" text-anchor="middle" class="t3">lê</text>
+
+  <!-- 7: headers -->
+  <rect x="350" y="990" width="460" height="70" rx="10" class="passo"/>
+  <text x="580" y="1020" text-anchor="middle" class="t1">7. Limpar headers</text>
+  <text x="580" y="1043" text-anchor="middle" class="t2">resposta.limpar_headers()</text>
+  <line x1="580" y1="1060" x2="580" y2="1128" class="seta"/>
+
+  <!-- 8: log -->
+  <rect x="350" y="1130" width="460" height="70" rx="10" class="passo"/>
+  <text x="580" y="1160" text-anchor="middle" class="t1">8. Registrar no log</text>
+  <text x="580" y="1183" text-anchor="middle" class="t2">log.registrar() · "permitido" ou "filtrado"</text>
+  <line x1="580" y1="1200" x2="580" y2="1268" class="seta"/>
+
+  <!-- log.json -->
+  <rect x="920" y="1130" width="250" height="70" rx="8" class="arquivo"/>
+  <text x="1045" y="1160" text-anchor="middle" class="t1">logs/log.json</text>
+  <text x="1045" y="1183" text-anchor="middle" class="t2">JSON Lines</text>
+  <line x1="810" y1="1165" x2="918" y2="1165" class="seta-cinza"/>
+  <text x="890" y="1156" text-anchor="middle" class="t3">grava</text>
+
+  <!-- Navegador (resposta) -->
+  <rect x="30" y="1270" width="1140" height="70" rx="10" class="cliente"/>
+  <text x="600" y="1300" text-anchor="middle" class="t1">Navegador recebe a resposta</text>
+  <text x="600" y="1323" text-anchor="middle" class="t3">conteúdo original ou filtrado (status da origem) · página de bloqueio (403) · página de erro (400 ou 502)</text>
+</svg>
+</body>
+</html>

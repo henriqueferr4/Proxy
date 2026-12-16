@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Web Proxy com Controle de Conteúdo
 
 Trabalho da disciplina Sistemas para Internet 2 (FURG).
@@ -63,3 +64,7 @@ E acesse pelo proxy:
 - `http://localhost:5000/http://bet365.com`: página de bloqueio
 
 Depois confira os registros em `logs/log.json`.
+=======
+# Proxy
+Trabalho realizado no âmbito da disciplina de Sistemas para Internet II - Desenvolvimento de um proxy para controle fre requisições e resposta entre cliente e sevidor. 
+>>>>>>> 71f55069345ef23c1b2e5a54159becdd9beed26d

@@ -1,3 +1,6 @@
+'''
+Recebe a URL válidada em app.py e reliza a requisição com requests e GET
+'''
 from urllib.parse import urlparse
 
 import requests

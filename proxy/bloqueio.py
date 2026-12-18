@@ -1,3 +1,6 @@
+'''
+Extrai o hostname do link -> normaliza -> verifica se está na lista de bloqueados
+'''
 from urllib.parse import urlparse
 
 

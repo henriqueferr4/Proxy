@@ -1,3 +1,6 @@
+'''
+Verifica se é html -> Decodifica em bytes -> Filtra as palavras e realiza a troca necessária pelas equivalentes
+'''
 import re
 
 
